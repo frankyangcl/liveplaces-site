@@ -1,0 +1,20 @@
+name: Production daily check
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  read-tv-program:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read the public Harbor TV schedule
+        env:
+          ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          set -eo pipefail
+          curl --fail --silent --show-error --retry 2 --max-time 20 \
+            --header "apikey: $ANON_KEY" \
+            'https://oywzgwkiplsnpjymmwnz.supabase.co/rest/v1/rpc/tv_program?p_venue=harbor-billiards&p_tv=11000000-0000-4000-8000-000000000001' |
+            jq -e '.venue == "Harbor Billiards"' >/dev/null

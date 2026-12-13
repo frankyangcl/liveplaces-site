@@ -1,0 +1,1 @@
+import{v as c,c as t,e as a,h,f as d}from"./guest-v_DjQ0nm.js";/* empty css              */c().then(e=>{const o=t();o.append(a("div",e.name,"eyebrow"),h("Manage booking"));const n=a("p","To change or cancel your booking, call the venue");if(e.phone){const p=a("a",e.phone);p.href="tel:"+e.phone.replace(/[^+\d]/g,""),n.append(" at ",p)}n.append("."),o.append(n)}).catch(d);
